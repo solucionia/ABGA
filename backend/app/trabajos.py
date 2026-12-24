@@ -114,8 +114,9 @@ def cargas_en_curso() -> int:
     de lanzar otra al lado.
     """
     fila = cache.conectar().execute(
-        "SELECT COUNT(*) FROM trabajos WHERE tipo='carga' AND estado='en_curso'").fetchone()
-    return int(fila[0] or 0)
+        "SELECT COUNT(*) AS n FROM trabajos WHERE tipo='carga' AND estado='en_curso'").fetchone()
+    # Por nombre: en PostgreSQL la fila es un dict y `fila[0]` revienta (en SQLite funciona).
+    return int(fila["n"] or 0)
 
 
 def marcar_interrumpidos() -> int:
